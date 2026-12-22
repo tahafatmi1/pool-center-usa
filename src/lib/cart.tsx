@@ -30,8 +30,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const parsed = JSON.parse(localStorage.getItem("pcu-cart") || "[]");
       if (Array.isArray(parsed)) {
         const valid = parsed.filter((i) => i && typeof i.slug === "string" && typeof i.price === "number" && typeof i.qty === "number" && i.qty > 0);
+        // Older saved carts point at the pre-WebP image files.
+        const migrated = valid.map((i) => (typeof i.image === "string" ? { ...i, image: i.image.replace(/(\/images\/pexels-\d+)\.jpg$/, "$1.webp") } : i));
         // eslint-disable-next-line react-hooks/set-state-in-effect
-        setItems(valid);
+        setItems(migrated);
       }
     } catch {}
     setHydrated(true);
