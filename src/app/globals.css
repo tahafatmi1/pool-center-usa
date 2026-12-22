@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #041c33;
+  --color-navy-900: #062a44;
+  --color-navy-800: #0a3a5c;
+  --color-navy-700: #0e4d78;
+  --color-aqua-500: #00b8d4;
+  --color-aqua-400: #22d3ee;
+  --color-aqua-100: #cffafe;
+  --color-sun-400: #ffc400;
+  --color-sun-500: #ffab00;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: inherit;
+  background: #f2f7fb;
+  color: #0b2239;
+  -webkit-font-smoothing: antialiased;
+}
+
+.text-gradient {
+  background: linear-gradient(92deg, #22d3ee 0%, #38bdf8 45%, #ffc400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-waves {
+  background:
+    radial-gradient(900px 400px at 85% -10%, rgba(34, 211, 238, 0.35), transparent 60%),
+    radial-gradient(700px 380px at 10% 10%, rgba(255, 196, 0, 0.18), transparent 60%),
+    linear-gradient(135deg, #041c33 0%, #062a44 45%, #0a4a6e 100%);
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.card-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -12px rgba(6, 42, 68, 0.25);
+}
+
+.water-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.water-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shimmer 3.5s infinite;
+}
+@keyframes shimmer {
+  60% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+.float-slow {
+  animation: floaty 6s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+:focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 2px;
+}
+
+img { max-width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .marquee { animation: none; }
+}
