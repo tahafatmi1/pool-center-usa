@@ -1,3 +1,4 @@
+import { asset } from "@/lib/site";
 import Link from "next/link";
 import { CATEGORIES, PRODUCTS, BLOG_POSTS, STORES, TESTIMONIALS } from "@/lib/data";
 import ProductCard from "@/components/product-card";
@@ -45,7 +46,7 @@ export default function HomePage() {
           <div className="relative hidden lg:block">
             <div className="float-slow overflow-hidden rounded-[2rem] border-4 border-white/20 shadow-2xl">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://images.pexels.com/photos/29702280/pexels-photo-29702280.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Luxury backyard pool" className="h-[460px] w-full object-cover" />
+              <img src={asset("/images/pexels-29702280.jpg")} alt="Luxury backyard pool" className="h-[460px] w-full object-cover" />
             </div>
             <div className="absolute -left-6 top-8 rounded-2xl bg-white p-4 text-[#062a44] shadow-xl">
               <p className="text-xs font-bold text-slate-500">WATER SCORE TODAY</p>
@@ -125,7 +126,7 @@ export default function HomePage() {
           </div>
           <div className="relative min-h-[280px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="https://images.pexels.com/photos/8028684/pexels-photo-8028684.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Water testing" className="absolute inset-0 h-full w-full object-cover" />
+            <img src={asset("/images/pexels-8028684.jpg")} alt="Water testing" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 p-4 text-[#062a44] backdrop-blur">
               <p className="text-xs font-bold text-slate-500">LAST TEST • PHOENIX STORE • 2 MIN AGO</p>
               <p className="font-black">“Chlorine 1.2 → add 2 tabs • pH 7.8 → 12 oz pH Down. Swim-ready by tonight!”</p>
